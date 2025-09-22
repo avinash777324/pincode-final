@@ -1,0 +1,161 @@
+
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.default-background {
+  background: linear-gradient(45deg, 
+    rgba(37, 99, 235, 0.03) 0%, 
+    rgba(59, 130, 246, 0.05) 25%, 
+    rgba(147, 197, 253, 0.03) 50%, 
+    rgba(37, 99, 235, 0.02) 75%, 
+    rgba(29, 78, 216, 0.04) 100%);
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(248, 250, 252, 0.3) 100%);
+  z-index: 2;
+}
+
+.animated-elements {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.marquee-row {
+  position: absolute;
+  width: 100%;
+  opacity: 0.6;
+}
+
+.marquee-1 {
+  top: 20%;
+  transform: rotate(-2deg);
+}
+
+.marquee-2 {
+  top: 50%;
+  transform: rotate(1deg);
+}
+
+.marquee-3 {
+  top: 80%;
+  transform: rotate(-1deg);
+}
+
+.floating-element {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 40px;
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-element:nth-child(even) {
+  animation-delay: -1.5s;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.floating-element:nth-child(3n) {
+  animation-delay: -0.8s;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+.video-container {
+  position: relative;
+  width: 200%;
+  height: 100%;
+}
+
+.video-marquee {
+  height: 100% !important;
+}
+
+.background-video {
+  width: 33.33vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: blur(1px);
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(248, 250, 252, 0.8) 0%, 
+    rgba(255, 255, 255, 0.6) 50%, 
+    rgba(248, 250, 252, 0.9) 100%);
+  z-index: 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-element {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    margin: 0 20px;
+  }
+
+  .marquee-1 {
+    top: 15%;
+  }
+
+  .marquee-2 {
+    top: 45%;
+  }
+
+  .marquee-3 {
+    top: 75%;
+  }
+
+  .background-video {
+    width: 50vw;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .floating-element {
+    animation: none;
+  }
+
+  .video-marquee {
+    animation: none;
+  }
+}

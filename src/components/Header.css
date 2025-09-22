@@ -1,0 +1,247 @@
+
+.header.dtdc-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #2d4a6b 50%, var(--primary-color) 100%);
+  color: var(--secondary-color);
+  padding: 20px 0;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.uploaded-logo {
+  height: 60px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  background: var(--secondary-color);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.default-dtdc-logo {
+  background: var(--secondary-color);
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.dtdc-brand {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  font-family: 'Arial Black', Arial, sans-serif;
+  letter-spacing: -1px;
+  position: relative;
+}
+
+.dtdc-brand::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -3px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-color);
+  border-radius: 1px;
+}
+
+.brand-codes {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.brand-codes .code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: #f8fafc;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.brand-info h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--secondary-color);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.brand-info p {
+  font-size: 1rem;
+  opacity: 0.9;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.upload-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.upload-btn,
+.intro-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--secondary-color);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  background: none;
+  font-family: inherit;
+}
+
+.upload-btn.primary {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.upload-btn.primary:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+.upload-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.upload-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.intro-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.intro-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.drag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(30, 58, 95, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.intro-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.intro-content {
+  position: relative;
+  background: var(--secondary-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.close-intro {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--secondary-color);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 1001;
+}
+
+.intro-video {
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  max-height: 80vh;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .logo-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .brand-info h1 {
+    font-size: 1.4rem;
+  }
+
+  .upload-controls {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dtdc-brand {
+    font-size: 1.6rem;
+  }
+}
